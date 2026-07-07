@@ -1,5 +1,6 @@
 import traceback
 
+from history_views import display_recommendation_history
 import streamlit as st
 
 from recommender import ExplainableCropRecommender
@@ -12,6 +13,7 @@ from recommendation_views import (
     display_recommendation_summary,
     display_input_fao_comparison,
 )
+from history_views import display_recommendation_history
 from explanation_views import (display_detailed_explanations)
 from auth import show_auth_page, show_logged_in_sidebar
 from db import save_recommendation_history
@@ -91,14 +93,17 @@ def main():
 
     show_sidebar_status(user_input)
 
+    with st.expander("🕒 View my recommendation history", expanded=False):
+        display_recommendation_history()
+
     if recommend_button:
         try:
             recommender = load_recommender()
             recommendations = recommender.recommend(user_input, top_n=3)
 
             display_recommendation_cards(recommendations)
-            display_recommendation_summary(recommendations)
             display_decision_support_summary(recommendations)
+            display_recommendation_summary(recommendations)
             display_input_fao_comparison(recommendations)
             display_detailed_explanations(recommendations)
 
@@ -115,6 +120,3 @@ def main():
 
             with st.expander("Technical traceback"):
                 st.code(traceback.format_exc())
-
-if __name__ == "__main__":
-    main()
