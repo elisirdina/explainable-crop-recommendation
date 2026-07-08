@@ -12,6 +12,7 @@ def initialize_auth_state():
         "authenticated": False,
         "user_id": None,
         "user_email": None,
+        "full_name": None,
         "access_token": None,
         "refresh_token": None,
     }
@@ -36,9 +37,12 @@ def login_user(email, password):
     )
 
     if response.user and response.session:
+        user_metadata = response.user.user_metadata or {}
+
         st.session_state.authenticated = True
         st.session_state.user_id = response.user.id
         st.session_state.user_email = response.user.email
+        st.session_state.full_name = user_metadata.get("full_name", "")
         st.session_state.access_token = response.session.access_token
         st.session_state.refresh_token = response.session.refresh_token
         return True
@@ -67,6 +71,27 @@ def register_user(email, password, full_name):
 
     return response
 
+def load_user_profile():
+    """
+    Load the profile of the currently logged-in user.
+    """
+
+    if not st.session_state.get("authenticated"):
+        return None
+
+    supabase = get_authenticated_supabase_client()
+
+    response = (
+        supabase
+        .table("profiles")
+        .select("id, full_name, email, created_at")
+        .eq("id", st.session_state.user_id)
+        .single()
+        .execute()
+    )
+
+    return response.data
+    
 
 def logout_user():
     """
@@ -76,6 +101,7 @@ def logout_user():
     st.session_state.authenticated = False
     st.session_state.user_id = None
     st.session_state.user_email = None
+    st.session_state.full_name = None
     st.session_state.access_token = None
     st.session_state.refresh_token = None
 
@@ -88,13 +114,17 @@ def show_logged_in_sidebar():
     """
 
     if st.session_state.get("authenticated"):
+        full_name = st.session_state.get("full_name") or "Registered user"
+        user_email = st.session_state.get("user_email") or ""
+
         st.sidebar.markdown(
             f"""
             <div class="sidebar-section">
                 <div class="sidebar-section-title">👤 ACCOUNT</div>
                 <div class="sidebar-text">
                     Logged in as:<br>
-                    <b>{st.session_state.user_email}</b>
+                    <b>{full_name}</b><br>
+                    {user_email}
                 </div>
             </div>
             """,
@@ -103,7 +133,6 @@ def show_logged_in_sidebar():
 
         if st.sidebar.button("Logout", use_container_width=True):
             logout_user()
-
 
 def show_auth_page():
     """
