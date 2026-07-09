@@ -145,8 +145,8 @@ def show_auth_page():
     if st.session_state.authenticated:
         return True
 
-    st.title("🌾 Explainable Crop Recommendation System")
-    st.caption("Please login or register to use the crop recommendation prototype.")
+    st.title("🌾 SMART-CROP System")
+    st.caption("Please login or register to use the SMART-CROP prototype.")
 
     with st.container(border=True):
         st.markdown("### 🔐 User Access")
