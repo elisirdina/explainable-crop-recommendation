@@ -22,7 +22,7 @@ from db import save_recommendation_history
 # Streamlit page configuration
 # ============================================================
 st.set_page_config(
-    page_title="Explainable Crop Recommendation Prototype",
+    page_title="SMART-CROP Prototype",
     page_icon="🌾",
     layout="wide",
 )
@@ -84,7 +84,7 @@ def main():
 
     show_logged_in_sidebar()
 
-    st.title("🌾 Explainable Crop Recommendation Prototype")
+    st.title("🌾 SMART-CROP Prototype")
     st.caption("Random Forest prediction with rule evidence and agronomic interpretation")
 
     display_workflow()
