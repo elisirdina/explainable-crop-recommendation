@@ -39,23 +39,24 @@ def show_sidebar_status(user_input=None):
                 <br><br>
 
                 <b>2. Random Forest prediction</b><br>
-                The system analyzes the input values and ranks the most suitable
+                The system analyses the input values and ranks the most suitable
                 crop options based on learned crop patterns.
                 <br><br>
 
                 <b>3. Rule extraction</b><br>
-                The system uses extracted decision rules to identify which parameters
+                Extracted decision rules are used to identify which input parameters
                 contributed to the recommendation.
                 <br><br>
 
                 <b>4. FAO Ecocrop comparison</b><br>
                 The input values are compared with available FAO Ecocrop information
-                to check whether the conditions are ecologically suitable.
+                to check ecological suitability.
                 <br><br>
 
                 <b>5. Explanation output</b><br>
                 The prototype presents probability ranking, dominant parameters,
-                ecological match, rule evidence, and agronomic interpretation.
+                ecological match, rule evidence, agronomic interpretation, and
+                overall explanation.
             </div>
         </div>
 
