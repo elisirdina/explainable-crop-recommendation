@@ -15,7 +15,7 @@ def show_sidebar_status(user_input=None):
     """
 
     sidebar_html = (
-        '<div class="sidebar-title">🌾 SMART-CROP GUIDE</div>'
+        '<div class="sidebar-title"><br>🌾 SMART-CROP GUIDE</div>'
 
         '<div class="sidebar-section">'
         '<div class="sidebar-section-title">🔎 ABOUT THIS PROTOTYPE</div>'
