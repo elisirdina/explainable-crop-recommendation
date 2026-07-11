@@ -1,60 +1,83 @@
 import streamlit as st
 
-from data_loader import check_required_files
-
 def show_sidebar_status(user_input=None):
-    file_status = check_required_files()
+    """
+    Display user-focused sidebar guidance for the prototype.
 
-    def check_icon(exists):
-        return "✅" if exists else "❌"
-
-    rf_status = check_icon(file_status.get("RF model", False))
-    scaler_status = check_icon(file_status.get("Scaler", False))
-    encoder_status = check_icon(file_status.get("Label encoder", False))
-    all_rule_status = check_icon(file_status.get("All-rule frequency", False))
-    rep_rule_status = check_icon(file_status.get("Representative-rule frequency", False))
-    fao_status = check_icon(file_status.get("FAO Ecocrop reference", False))
+    The sidebar explains:
+    1. What the prototype does
+    2. How the user should use it
+    3. How to interpret probability ranking
+    4. How to interpret the explanation sections
+    5. What limitations users should know
+    """
 
     st.sidebar.markdown(
-        f"""
+        """
         <div class="sidebar-title">
-            🗂️ RESOURCES
+            🌾 SMART-CROP GUIDE
         </div>
 
-        <div class="sidebar-check-row">{rf_status}<span>RF model</span></div>
-        <div class="sidebar-check-row">{scaler_status}<span>Scaler</span></div>
-        <div class="sidebar-check-row">{encoder_status}<span>Label encoder</span></div>
-        <div class="sidebar-check-row">{all_rule_status}<span>All-rule frequency</span></div>
-        <div class="sidebar-check-row">{rep_rule_status}<span>Representative-rule frequency</span></div>
-        <div class="sidebar-check-row">{fao_status}<span>FAO Ecocrop reference</span></div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">🔎 ABOUT THIS PROTOTYPE</div>
+            <div class="sidebar-text">
+                This prototype helps users identify suitable crop options based on soil
+                and environmental conditions. It provides ranked crop recommendations
+                together with explanation evidence to support decision-making.
+            </div>
+        </div>
 
         <div class="sidebar-section">
-            <div class="sidebar-section-title">🔎 ABOUT</div>
+            <div class="sidebar-section-title">📝 HOW TO USE</div>
             <div class="sidebar-text">
-                This prototype recommends crops based on soil and environmental conditions
-                using an optimized Random Forest model, rule evidence, and agronomic
-                interpretation with FAO Ecocrop data.
+                1. Enter the soil and environmental values.<br>
+                2. Click <b>Recommend Crops</b>.<br>
+                3. Review the top three recommended crops.<br>
+                4. Read the decision-support summary.<br>
+                5. Compare the input values with ecological references.<br>
+                6. Open the detailed explanation sections for more evidence.
             </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">📊 ABOUT PROBABILITY RANKING</div>
+            <div class="sidebar-text">
+                The crop ranked first is the crop most strongly matched with the input
+                conditions. The second and third crops are shown as alternatives, not as
+                equally suitable choices.
+                <br><br>
+                A higher probability means the system found stronger similarity between
+                the input values and the learned crop patterns. Low-probability crops
+                should be treated as weaker alternatives.
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">💡 HOW TO READ THE EXPLANATION</div>
+            <div class="sidebar-text">
+                <b>Dominant parameters</b> show which input factors contributed most
+                often in the selected rule evidence.<br><br>
+                <b>Ecological match</b> shows whether the input values align with
+                available crop ecology information.<br><br>
+                <b>Agronomic interpretation</b> explains the recommendation using
+                crop-growing knowledge and nutrient-related evidence.
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">⚠️ WHAT USERS SHOULD KNOW</div>
+            <div class="sidebar-text">
+                This prototype supports preliminary crop suitability screening. It does
+                not replace expert agronomic advice, field inspection, laboratory soil
+                testing, local climate assessment, crop variety selection, or market
+                consideration.
+            </div>
+        </div>
+
+        <div class="sidebar-info-box">
+            ⓘ Use the recommendation as decision-support evidence, not as a final
+            planting prescription.
         </div>
         """,
         unsafe_allow_html=True,
     )
-
-    if user_input:
-        st.sidebar.markdown(
-            f"""
-            <div class="sidebar-section">
-                <div class="sidebar-model-card">
-                    <div class="sidebar-model-title">📈 Model Information</div>
-                    <div class="sidebar-model-row"><span>Model</span><span>Random Forest</span></div>
-                    <div class="sidebar-model-row"><span>Confidence type</span><span>Probability</span></div>
-                    <div class="sidebar-model-row"><span>Data source</span><span>Smart Farming 2024</span></div>
-                </div>
-
-            <div class="sidebar-info-box">
-                ⓘ Probability scores indicate the likelihood of each crop being the most suitable
-                based on the input conditions.
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
